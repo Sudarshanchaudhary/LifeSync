@@ -1,16 +1,133 @@
-# React + Vite
+# LifeSync – Your Personal Productivity Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+LifeSync is a full-stack personal productivity web application designed to help users organize their daily activities and manage different aspects of their lives from one place.
 
-Currently, two official plugins are available:
+It provides a centralized dashboard to manage tasks, track habits, monitor expenses, set goals, organize calendar events, and maintain quick notes.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🌐 Live Demo
 
-## React Compiler
+**Live Application:** https://lifesync-production-cb838898.up.railway.app/
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
 
-## Expanding the ESLint configuration
+- **User Authentication** – Secure registration and login.
+- **Dashboard** – Overview of productivity and activities.
+- **Task Management** – Create, update, complete, and delete tasks.
+- **Expense Tracker** – Manage and monitor expenses.
+- **Habit Tracker** – Create habits and track daily progress.
+- **Goal Management** – Set goals and monitor completion progress.
+- **Calendar** – Organize and manage important events.
+- **Quick Notes** – Create and manage personal notes.
+- **Subscriptions** – Manage subscription records.
+- **User Settings** – Manage personal account settings.
+- **Responsive Design** – Works across desktop, tablet, and mobile devices.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠️ Tech Stack
+
+### Frontend
+- React.js
+- Vite
+- Tailwind CSS
+- JavaScript
+- Lucide React
+- Recharts
+- Axios
+
+### Backend
+- Node.js
+- Express.js
+- REST APIs
+- JWT Authentication
+- bcrypt
+
+### Database
+- MySQL
+- mysql2
+
+### Deployment & Tools
+- Git & GitHub
+- Railway (Frontend)
+- Render (Backend)
+- Aiven (Cloud Database)
+- Visual Studio Code
+
+## 🏗️ Project Architecture
+
+LifeSync follows a full-stack architecture:
+
+- React frontend handles the user interface.
+- Express.js backend handles API requests and business logic.
+- MySQL stores application data.
+- JWT authentication protects user-specific routes and data.
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Sudarshanchaudhary/LifeSync.git
+```
+
+### 2. Frontend Setup
+
+```bash
+cd LifeSync
+npm install
+npm run dev
+```
+
+### 3. Backend Setup
+
+Open another terminal:
+
+```bash
+cd Backend
+npm install
+```
+
+Configure the required environment variables in a `.env` file before starting the backend.
+
+Required environment variables:
+
+```env
+DB_HOST=
+DB_PORT=
+DB_USER=
+DB_PASSWORD=
+DB_NAME=
+JWT_SECRET=
+FRONTEND_URL=
+```
+
+Keep your credentials private. Never upload your `.env` file or database credentials to GitHub.
+
+Start the backend using the start script configured in `Backend/package.json`.
+
+## 🔐 Security
+
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Protected API routes.
+- User-specific database queries.
+- Environment variables for sensitive configuration.
+
+## 📱 Responsive Interface
+
+LifeSync is designed to provide a consistent experience across different screen sizes, including desktop, tablet, and mobile devices.
+
+## 🚀 Future Enhancements
+
+- Advanced analytics and productivity reports.
+- Email notifications and reminders.
+- Additional dashboard customization.
+- More productivity insights.
+
+## 👨‍💻 Developer
+
+**LifeSync – Personal Productivity Management System**
+
+Developed as a full-stack web development project.
+
+---
+
+⭐ If you find this project interesting, consider giving it a star on GitHub!
