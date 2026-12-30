@@ -6,6 +6,7 @@ const db = require("../Database");
 const authMiddleware = require("./authMiddleware");
 
 const router = express.Router();
+
 console.log("AUTH ROUTES FILE LOADED");
 
 // REGISTER API
@@ -29,6 +30,7 @@ router.post("/register", async (req, res) => {
 
         db.query(checkUser, [email], async (err, results) => {
             if (err) {
+                console.error("REGISTER CHECK ERROR:", err);
                 return res.status(500).json({
                     message: "Database error"
                 });
@@ -47,6 +49,7 @@ router.post("/register", async (req, res) => {
 
                 db.query(sql, [name, email, hashedPassword], (err, result) => {
                     if (err) {
+                        console.error("REGISTER INSERT ERROR:", err);
                         return res.status(500).json({
                             message: "Registration failed"
                         });
@@ -59,6 +62,7 @@ router.post("/register", async (req, res) => {
                 });
 
             } catch (error) {
+                console.error("PASSWORD HASH ERROR:", error);
                 res.status(500).json({
                     message: "Password processing failed"
                 });
@@ -66,6 +70,7 @@ router.post("/register", async (req, res) => {
         });
 
     } catch (error) {
+        console.error("REGISTER SERVER ERROR:", error);
         res.status(500).json({
             message: "Server error"
         });
@@ -86,6 +91,7 @@ router.post("/login", (req, res) => {
 
     db.query(sql, [email], async (err, results) => {
         if (err) {
+            console.error("LOGIN DATABASE ERROR:", err);
             return res.status(500).json({
                 message: "Database error"
             });
@@ -125,6 +131,7 @@ router.post("/login", (req, res) => {
             });
 
         } catch (error) {
+            console.error("LOGIN SERVER ERROR:", error);
             res.status(500).json({
                 message: "Server error"
             });
@@ -136,13 +143,11 @@ router.post("/login", (req, res) => {
 console.log("PROFILE ROUTE REGISTERED");
 
 router.get("/profile", authMiddleware, (req, res) => {
-    
-
     const sql = "SELECT id, name, email, created_at FROM users WHERE id = ?";
 
     db.query(sql, [req.user.id], (err, results) => {
-
         if (err) {
+            console.error("PROFILE DATABASE ERROR:", err);
             return res.status(500).json({
                 message: "Database error"
             });
@@ -162,4 +167,5 @@ router.get("/profile", authMiddleware, (req, res) => {
 });
 
 module.exports = router;
+
 
